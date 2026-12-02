@@ -131,7 +131,7 @@ STAGE="$(mktemp -d "$TOOLS_DIR/.$INSTALL_ID.stage.XXXXXX")"
 cp "$MANIFEST_DIR/dependencies.json" "$STAGE/package.json"
 cp "$MANIFEST_DIR/dependencies-lock.json" "$STAGE/package-lock.json"
 printf 'Installing artifact renderer %s with locked dependencies…\n' "$VERSION"
-if ! "$NPM_BIN" ci --prefix "$STAGE" --ignore-scripts --omit=dev --no-audit --no-fund >"$STAGE/install.log" 2>&1; then
+if ! env -u npm_config_allow_scripts -u NPM_CONFIG_ALLOW_SCRIPTS "$NPM_BIN" ci --prefix "$STAGE" --ignore-scripts --omit=dev --no-audit --no-fund >"$STAGE/install.log" 2>&1; then
   echo 'artifact renderer: installation failed; the previous install was kept' >&2
   # npm often appends a long usage guide after the actionable error.
   head -12 "$STAGE/install.log" >&2
