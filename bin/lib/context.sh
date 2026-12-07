@@ -457,36 +457,9 @@ fi
     _PEOPLE_NAME_Q=""
     [ -f "$_PEOPLE_FILE_Q" ] && _PEOPLE_NAME_Q=$(sed -n 's/^# *//p' "$_PEOPLE_FILE_Q" 2>/dev/null | head -1 | awk '{print tolower($1)}')
 
-    LINES=""
-    for QF in "$QDIR"/*.md; do
-      [ -f "$QF" ] || continue
-      Q_TO=$(sed -n 's/^to:[[:space:]]*//p' "$QF" 2>/dev/null | head -1 | tr -d '"' | tr '[:upper:]' '[:lower:]' | awk '{print $1}')
-      [ -z "$Q_TO" ] && continue
-      _MATCH="false"
-      for _V in "$AUTHOR" "$_DISPLAY_Q" "$_FIRST_NAME_Q" "$_PEOPLE_NAME_Q"; do
-        [ -z "$_V" ] && continue
-        _V_LC=$(echo "$_V" | tr '[:upper:]' '[:lower:]')
-        [ "$Q_TO" = "$_V_LC" ] && _MATCH="true" && break
-      done
-      [ "$_MATCH" = "true" ] || continue
-      Q_STATUS=$(sed -n 's/^status:[[:space:]]*//p' "$QF" 2>/dev/null | head -1 | tr -d '"')
-      [ "$Q_STATUS" = "pending" ] || continue
-      Q_FROM=$(sed -n 's/^from:[[:space:]]*//p' "$QF" 2>/dev/null | head -1 | tr -d '"')
-      Q_TOPIC=$(sed -n 's/^topic:[[:space:]]*//p' "$QF" 2>/dev/null | head -1 | tr -d '"')
-      Q_HID=$(sed -n 's/^harvest_id:[[:space:]]*//p' "$QF" 2>/dev/null | head -1 | tr -d '"')
-      Q_REL="${QF#$SCRIPT_DIR/}"
-      LINE=$(jq -nc \
-        --arg from "$Q_FROM" \
-        --arg topic "$Q_TOPIC" \
-        --arg hid "$Q_HID" \
-        --arg file "$Q_REL" \
-        '{from:$from, topic:$topic, harvest_id:$hid, file:$file}' 2>/dev/null)
-      [ -n "$LINE" ] && LINES="$LINES$LINE
-"
-    done
-    if [ -n "$LINES" ]; then
-      PENDING_JSON=$(echo "$LINES" | jq -sc '.' 2>/dev/null || echo "[]")
-    fi
+    PENDING_JSON=$(python3 "$SCRIPT_DIR/bin/lib/pending_questions.py" \
+      "$QDIR" "$SCRIPT_DIR" "$AUTHOR" "$_DISPLAY_Q" "$_FIRST_NAME_Q" "$_PEOPLE_NAME_Q" \
+      2>/dev/null) || PENDING_JSON="[]"
   fi
   echo "$PENDING_JSON" > "$CTX_DIR/pending_questions"
 ) &

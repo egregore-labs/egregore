@@ -208,12 +208,12 @@ render_card() {
   autosave_log="${EGREGORE_AUTOSAVE_LOG:-$HOME/.egregore/autosave.log}"
   autosave_seen="${autosave_log}.seen"
   if [ -f "$autosave_log" ]; then
-    total_as=$(grep -c '|autosave|' "$autosave_log" 2>/dev/null || echo 0)
+    total_as=$(grep -c '|autosave|' "$autosave_log" 2>/dev/null || true)
     seen_as=$(cat "$autosave_seen" 2>/dev/null || echo 0)
     case "$seen_as" in ''|*[!0-9]*) seen_as=0 ;; esac
     if [ "$total_as" -gt "$seen_as" ]; then
       new_as=$((total_as - seen_as))
-      merged_as=$(grep '|autosave|' "$autosave_log" 2>/dev/null | tail -n "$new_as" | grep -c '|merged|' || echo 0)
+      merged_as=$(grep '|autosave|' "$autosave_log" 2>/dev/null | tail -n "$new_as" | grep -c '|merged|' || true)
       if [ "$merged_as" -gt 0 ]; then
         printf '  ⟲ auto-saved %s non-coding save(s) → develop while you were away\n' "$merged_as"
       fi
