@@ -9,6 +9,9 @@
 > **Pi or Prime: stop here.** Follow `.pi/APPEND_SYSTEM.md` or
 > `.prime/agent/APPEND_SYSTEM.md` and that runtime's workflows, not the Codex block.
 >
+> **Antigravity (`agy`): stop here.** Follow `GEMINI.md`, which agy also loads,
+> and the hooks `bin/agy-install.sh` registers, not the Codex block.
+>
 > **If you are Codex or another shell-only agent:** this file is yours — continue.
 
 Shared mechanics live in `bin/`; canonical organizational context lives in
