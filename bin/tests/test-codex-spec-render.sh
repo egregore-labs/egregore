@@ -72,6 +72,7 @@ grep -q 'Wait for answers before dependent work' "$block_file"
 # mechanisms differ; neither may reintroduce an absolute capability denial.
 node "$ROOT/bin/pi-render-spec.mjs" --check
 node "$ROOT/bin/prime-render-spec.mjs" --check
+node "$ROOT/bin/agy-render-spec.mjs" --check
 for spec in "$ROOT/.pi/APPEND_SYSTEM.md" "$ROOT/.prime/agent/APPEND_SYSTEM.md"; do
   grep -q 'runtime exposes it' "$spec"
   grep -q 'Otherwise work inline and disclose' "$spec"

@@ -450,6 +450,7 @@ derivation_inputs() {
     pi-spec) printf '%s\n' AGENTS.md .pi/APPEND_SYSTEM.md .pi/spec-manifest.json bin/pi-render-spec.mjs ;;
     prime-spec) printf '%s\n' AGENTS.md .prime/agent/APPEND_SYSTEM.md \
       .prime/agent/spec-manifest.json bin/prime-render-spec.mjs ;;
+    agy-spec) printf '%s\n' AGENTS.md GEMINI.md GEMINI.instance.md bin/agy-render-spec.mjs ;;
     bundles) printf '%s\n' \
       AGENTS.md CLAUDE.md capability-distribution.json docs/credential-entry.md docs/spirit-discovery.md \
       bin egregore_runtime .agents .codex .pi .prime \
@@ -465,6 +466,7 @@ derivation_outputs() {
     codex-spec) printf '%s\n' AGENTS.md .codex/spec-manifest.json ;;
     pi-spec) printf '%s\n' .pi/APPEND_SYSTEM.md .pi/spec-manifest.json ;;
     prime-spec) printf '%s\n' .prime/agent/APPEND_SYSTEM.md .prime/agent/spec-manifest.json ;;
+    agy-spec) printf '%s\n' GEMINI.md ;;
     bundles) printf '%s\n' packages/create-egregore/runtime api/assets/connect-runtime-pack.json \
       skill-distribution.json ;;
   esac
@@ -539,7 +541,7 @@ regenerate_derived() {
     esac
   fi
 
-  for spec in codex pi prime; do
+  for spec in codex pi prime agy; do
     [ -f "$SCRIPT_DIR/bin/$spec-render-spec.mjs" ] || continue
     specs="$specs $spec"
     derivation_due "$base" "$spec-spec" || continue
